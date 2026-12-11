@@ -287,7 +287,9 @@ refuses a source changed since the build. One file by hand, into a folder of one
 dxc with the build script's flags (validated, so the container's digest is set, and
 reflection stripped). The build compiles with `-enable-16bit-types`: a replacement that uses `float16_t` (or another
 16-bit type) needs the device's native 16-bit shader operations (`D3D12_OPTIONS4.Native16BitShaderOpsSupported`),
-and on a device without them it is refused at its program's first use and the translation runs. A container compiled without
+and on a device without them it is refused at its program's first use and the translation runs. Never convert a
+32-bit float with `float16_t()` where the console's result matters: its rounding is the driver's (AMD's is toward zero).
+`f16_nearest.hlsli` has the console's. A container compiled without
 validation (`-Vd`, digest zero) is accepted: the layer sets the digest native D3D12 checks and says so in the
 log line.
 

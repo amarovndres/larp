@@ -121,6 +121,7 @@
 // - The LDS words where thread (0, 0) is not a lane of a copy: by_hash's values (above), not what the unpatched
 //   console code reads.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 #define P precise
@@ -201,12 +202,10 @@ float sin_c(float x) { P float f = x - round(x); f = x == 0.0f ? x : f; P float 
 float cos_c(float x) { P float f = x - round(x); f = x == 0.0f ? x : f; P float r = cos(f * 6.283185482025146484375f); return abs(f) == 0.25f ? 0.0f : r; }
 
 // v_cvt_f16_f32 (round to nearest even), the bits. The bits are a min/max key below, so a NaN keeps its sign and
-// the top of its payload as the console's does: float16_t() alone gives one NaN, 0x7fff, for every NaN.
+// the top of its payload as the console's does.
 uint f16_bits(float f)
 {
-    uint x = asuint(f);
-    if ((x & 0x7fffffffu) > 0x7f800000u) return ((x >> 16u) & 0x8000u) | 0x7e00u | ((x >> 13u) & 0x3ffu);
-    return uint(asuint16(float16_t(f)));
+    return f16_nearest(asuint(f));
 }
 
 // The console's unsigned division sequence (0x2c08-0x2ca8: v_rcp_iflag_f32 of the divisor, two corrections).

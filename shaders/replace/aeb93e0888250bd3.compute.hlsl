@@ -108,6 +108,7 @@
 //   +56, with the hit kind and barycentrics [I: the hit's material and point for the gather].
 // - Site 3: whether a triangle was committed, its t and the front-face t the body kept.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _564;
@@ -4534,7 +4535,7 @@ void comp_main()
                         uint _5863 = ((_5107 * _329) + _323) + ((_5107 * _338) * _5107);
                         uint _5878 = (_5863 << 1u) + _5863;
                         uint _5890 = min(asuint(asfloat(table_lists.Load<uint>((min((((_99 + 224u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT);
-                        heap_RWBuffer_float4(_5890)[min(_5878, 134217727u)] = asfloat((((_2097 << 27u) | ((0u != _2098) ? 32768u : 0u)) | (uint((_5843 == 0.0f) ? 0.0f : _5844) << 16u)) | (32767u & ((_5779 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_2124)))) & 65535u)))).xxxx;
+                        heap_RWBuffer_float4(_5890)[min(_5878, 134217727u)] = asfloat((((_2097 << 27u) | ((0u != _2098) ? 32768u : 0u)) | (uint((_5843 == 0.0f) ? 0.0f : _5844) << 16u)) | (32767u & ((_5779 & 4294901760u) | (f16_nearest(_2124) & 65535u)))).xxxx;
                         heap_RWBuffer_float4(_5890)[min((1u + _5878), 134217727u)] = asfloat(((_2102 << 17u) | (130048u & (_2099 << 10u))) | (1023u & _2100)).xxxx;
                         heap_RWBuffer_float4(_5890)[min((2u + _5878), 134217727u)] = asfloat((((uint((_5781 == 0.0f) ? 0.0f : _5782) | (_5232 ? 2147483648u : 0u)) | (268433408u & (_2101 << 11u))) | ((0u != _5038) ? 268435456u : 0u)) | (_5233 ? 1073741824u : 0u)).xxxx;
                         return;

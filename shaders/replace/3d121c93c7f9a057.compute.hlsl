@@ -89,6 +89,7 @@
 //   hit kind and barycentrics [I: the hit's alpha material for the cell].
 // - Site 2: whether a triangle was committed and its t; no structure memory is read.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _400;
@@ -1597,7 +1598,7 @@ void comp_main()
                     precise float _2426 = 2047.0f * _2425;
                     uint _2505 = (_523 << 1u) + _523;
                     uint _2519 = min(asuint(asfloat(table_lists.Load<uint>((min((((_95 + 192u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT);
-                    heap_RWBuffer_float4(_2519)[min(_2505, 134217727u)] = asfloat((((uint((_2420 == 0.0f) ? 0.0f : _2421) << 16u) | ((0u != _1098) ? 32768u : 0u)) | (_1097 << 27u)) | (32767u & ((_1094 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_1096)))) & 65535u)))).xxxx;
+                    heap_RWBuffer_float4(_2519)[min(_2505, 134217727u)] = asfloat((((uint((_2420 == 0.0f) ? 0.0f : _2421) << 16u) | ((0u != _1098) ? 32768u : 0u)) | (_1097 << 27u)) | (32767u & ((_1094 & 4294901760u) | (f16_nearest(_1096) & 65535u)))).xxxx;
                     heap_RWBuffer_float4(_2519)[min((1u + _2505), 134217727u)] = asfloat(((1023u & _1099) | _1101) | _1103).xxxx;
                     heap_RWBuffer_float4(_2519)[min((2u + _2505), 134217727u)] = asfloat(((((_1100 << 11u) & 268433408u) | uint((_2425 == 0.0f) ? 0.0f : _2426)) | ((0u != _1102) ? 2147483648u : 0u)) | ((0u != _2166) ? 1073741824u : 0u)).xxxx;
                 }

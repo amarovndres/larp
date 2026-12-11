@@ -45,8 +45,8 @@
 // sign, the result carried on. Stays: the forms of v_sin and v_cos (the reduction to a turn, the exact zeros at a
 // quarter and a half turn), where the host's sin and cos give other values; the NaN tests before each trace, the
 // trace's guard (the ray's components come from title memory and are not shown ordered); the conversion to half
-// before a store, float16_t(), which rounds as the console's v_cvt_f16_f32 at 0x82c0 does (round to nearest even, set at
-// 0x82b8) for every input but a NaN (the host gives one NaN for all).
+// before a store, f16_nearest(), which rounds as the console's v_cvt_f16_f32 at 0x82c0 does (round to nearest even, set at
+// 0x82b8).
 // Bounds, by kind of access (the translation's, larp-shader emit/shader.rs heap_handle, op; emit/lower.rs heap_slot):
 // - the reads of the table lists (t252) at ((ud + K) >> 5) << 2: no bound, below 2^29 by their arithmetic (23);
 // - buffer offsets the listing bounds: their clamp (2^31 - 64) gone, and the translation's test that the offset
@@ -184,6 +184,7 @@
 //   The candidate: t v47, hit kind v57, triangle pointer v33, instance pointer v34. The body
 //   reads the candidate instance's +52, +60 and +48 and its triangle's +48.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _491;
@@ -8135,7 +8136,7 @@ void comp_main()
                     uint slot_5_224 = asuint(asfloat(table_lists.Load<uint>(((_97 + 224u) >> 5u) << 2u)));
                     uint hslot_5_224 = min(slot_5_224, NULL_SLOT);
                     RWBuffer<float4> rwbuf_5_224 = heap_RWBuffer_float4(hslot_5_224);
-                    rwbuf_5_224[min(_7036, 134217727u)] = asfloat((((_4087 << 27u) | ((0u != _4089) ? 32768u : 0u)) | (uint(_7003) << 16u)) | (32767u & ((_6889 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_4113)))) & 65535u)))).xxxx;
+                    rwbuf_5_224[min(_7036, 134217727u)] = asfloat((((_4087 << 27u) | ((0u != _4089) ? 32768u : 0u)) | (uint(_7003) << 16u)) | (32767u & ((_6889 & 4294901760u) | (f16_nearest(_4113) & 65535u)))).xxxx;
                     rwbuf_5_224[min((1u + _7036), 134217727u)] = asfloat(((_4098 << 17u) | (130048u & (_4090 << 10u))) | (1023u & _4095)).xxxx;
                     float _7062 = asfloat(_6888);
                     uint slot_5_480 = asuint(asfloat(table_lists.Load<uint>(((_97 + 480u) >> 5u) << 2u)));

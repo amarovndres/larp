@@ -87,6 +87,7 @@
 //   after a far site reads past the record R[contribution + geometry] (the readers' [I]).
 // The rest is the translation as it came: every name is a number of the decompile.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _1117;
@@ -231,7 +232,7 @@ bool site0_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b32).Load<uint>((min(((b35 < b33) ? b30 : b35), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -326,7 +327,7 @@ bool site1_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b32).Load<uint>((min(((b35 < b33) ? b30 : b35), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -421,7 +422,7 @@ bool site2_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b32).Load<uint>((min(((b35 < b33) ? b30 : b35), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -516,7 +517,7 @@ bool site3_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b32).Load<uint>((min(((b35 < b33) ? b30 : b35), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -611,7 +612,7 @@ bool site4_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b34).Load<uint>((min(((b37 < b35) ? b32 : b37), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -706,7 +707,7 @@ bool site5_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b34).Load<uint>((min(((b37 < b35) ? b32 : b37), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -801,7 +802,7 @@ bool site6_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b32).Load<uint>((min(((b35 < b33) ? b30 : b35), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -896,7 +897,7 @@ bool site7_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b32).Load<uint>((min(((b35 < b33) ? b30 : b35), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -991,7 +992,7 @@ bool site8_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b34).Load<uint>((min(((b37 < b35) ? b32 : b37), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -1086,7 +1087,7 @@ bool site9_commits(float cand_t, uint cand_instance_id, uint cand_contribution, 
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b34).Load<uint>((min(((b37 < b35) ? b32 : b37), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -1182,7 +1183,7 @@ bool site10_commits(float cand_t, uint cand_instance_id, uint cand_contribution,
         float4 b71 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b35).Load<uint>((min(((b38 < b36) ? b33 : b38), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b69, b70), 0.0f);
         uint b72 = asuint(b71.x);
         uint b82 = asuint(b71.y);
-        uint b92 = ((uint(asuint16(float16_t(asfloat(b72)))) | (uint(asuint16(float16_t(asfloat(b82)))) << 16u)) >> 16u) & 65535u;
+        uint b92 = ((f16_nearest(b72) | (f16_nearest(b82) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b92).x >= b28)))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;
@@ -1277,7 +1278,7 @@ bool site11_commits(float cand_t, uint cand_instance_id, uint cand_contribution,
         float4 b70 = heap_Texture2D_float4(NonUniformResourceIndex(min(min(((asuint(asfloat(heap_ByteAddressBuffer(b34).Load<uint>((min(((b37 < b35) ? b32 : b37), 2147483584u) >> 2u) * 4 + 0))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT))).SampleLevel(a7, float2(b68, b69), 0.0f);
         uint b71 = asuint(b70.x);
         uint b81 = asuint(b70.y);
-        uint b91 = ((uint(asuint16(float16_t(asfloat(b71)))) | (uint(asuint16(float16_t(asfloat(b81)))) << 16u)) >> 16u) & 65535u;
+        uint b91 = ((f16_nearest(b71) | (f16_nearest(b81) << 16u)) >> 16u) & 65535u;
         b18 = (true && (true && (true && (spvUnpackHalf2x16(b91).x >= asfloat(heap_ByteAddressBuffer(b20).Load<uint>((min(((b27 < b21) ? b26 : b27), 2147483584u) >> 2u) * 4 + 0)))))) ? 4294967295u : 0u;
     }
     return 4294967295u == b18;

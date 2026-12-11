@@ -55,6 +55,7 @@
 // Not established: the value of the title's cap, and so whether any ray of this pass reached it; what the
 // program that reads the records does with the cap's geometry 0x3ff.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _203;
@@ -1916,7 +1917,7 @@ void comp_main()
         precise float _4514 = 3.0f * _4506;
         uint _4525 = uint((_4506 == 0.0f) ? 0.0f : _4514);
         uint _4540 = min(asuint(asfloat(table_lists.Load<uint>((min((((_87 + 192u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT);
-        heap_RWBuffer_float4(_4540)[min(_4525, 134217727u)] = asfloat(((uint((_4507 == 0.0f) ? 0.0f : _4508) << 16u) | (32767u & ((_4433 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_4441)))) & 65535u)))) | 4160749568u).xxxx;
+        heap_RWBuffer_float4(_4540)[min(_4525, 134217727u)] = asfloat(((uint((_4507 == 0.0f) ? 0.0f : _4508) << 16u) | (32767u & ((_4433 & 4294901760u) | (f16_nearest(_4441) & 65535u)))) | 4160749568u).xxxx;
         heap_RWBuffer_float4(_4540)[min((1u + _4525), 134217727u)] = asfloat((_4434 & 1023u) | (_4435 << 17u)).xxxx;
         heap_RWBuffer_float4(_4540)[min((2u + _4525), 134217727u)] = asfloat(((((0u != _4440) ? 2147483648u : 0u) | ((0u != _4438) ? 1073741824u : 0u)) | uint((_4497 == 0.0f) ? 0.0f : _4498)) | (268433408u & (_4437 << 11u))).xxxx;
     }

@@ -99,6 +99,7 @@
 // - the host's two waves are threads 0-31 and 32-63, in order: what the meetings' dwords and the first lane
 //   at 0x3818 rest on, as do the quads of the samples and quad reads.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _151;
@@ -624,13 +625,13 @@ void comp_main()
                         float4 _1029 = heap_Texture2D_float4(_1022).SampleLevel(_56, float2(_964, _1004 ? 0.0f : _1006), 0.0f);
                         uint _1032 = asuint(_1029.x);
                         uint _1088 = asuint(_1029.y);
-                        uint _1132 = uint(asuint16(float16_t(asfloat(_1032)))) | (uint(asuint16(float16_t(asfloat(_1088)))) << 16u);
+                        uint _1132 = f16_nearest(_1032) | (f16_nearest(_1088) << 16u);
                         uint _1136 = asuint(heap_Texture2D_float4(_1022).SampleLevel(_56, float2(_964, _1004 ? 0.0f : _1009), 0.0f).x);
-                        uint _1178 = uint(asuint16(float16_t(asfloat(_1136))));
+                        uint _1178 = f16_nearest(_1136);
                         float4 _1179 = heap_Texture2D_float4(_1022).SampleLevel(_56, float2(_964, _1004 ? 0.0f : _1003), 0.0f);
                         uint _1182 = asuint(_1179.z);
                         uint _1226 = asuint(_1179.w);
-                        uint _1270 = uint(asuint16(float16_t(asfloat(_1182)))) | (uint(asuint16(float16_t(asfloat(_1226)))) << 16u);
+                        uint _1270 = f16_nearest(_1182) | (f16_nearest(_1226) << 16u);
                         uint _1280 = tl_97_512;
                         bool _1282 = (_1280 >> 31u) != 0u;
                         uint _1285 = _1282 ? (_1280 << 4u) : 0u;
@@ -2456,14 +2457,14 @@ void comp_main()
                         _3625 = _3336;
                         _3626 = _3593;
                         _3627 = _3219;
-                        _3628 = (_3302 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_3235)))) & 65535u);
-                        _3629 = (_3332 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_3234)))) & 65535u);
-                        _3630 = (_3304 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_3233)))) & 65535u);
+                        _3628 = (_3302 & 4294901760u) | (f16_nearest(_3235) & 65535u);
+                        _3629 = (_3332 & 4294901760u) | (f16_nearest(_3234) & 65535u);
+                        _3630 = (_3304 & 4294901760u) | (f16_nearest(_3233) & 65535u);
                         _3631 = _3596;
                         _3632 = _3227;
                         _3633 = _3217;
                         _3634 = _3259;
-                        _3635 = (_3292 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_3238)))) & 65535u);
+                        _3635 = (_3292 & 4294901760u) | (f16_nearest(_3238) & 65535u);
                         _3636 = _3604;
                         _3637 = (_3218 << 15u) | _3332;
                         _3638 = (((_3221 << 16u) | _3221) | _3337) | _3336;

@@ -13,6 +13,7 @@
 // - group-shared bytes 2036-2051, which only the walk wrote, are set at the start.
 // The rest is the translation as it came: every name is a number of the decompile.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static int _6435;
@@ -1858,7 +1859,7 @@ void comp_main()
         uint _5107;
         InterlockedAnd(_67[_5099], ~(65535u << _5102), _5107);
         uint _5108;
-        InterlockedOr(_67[_5099], (((_5032 & 4294901760u) | uint(asuint16(float16_t(asfloat(_5043))))) & 65535u) << _5102, _5108);
+        InterlockedOr(_67[_5099], (((_5032 & 4294901760u) | f16_nearest(_5043)) & 65535u) << _5102, _5108);
         _5109 = _1382;
         _5110 = _5033;
         _5111 = _5034;

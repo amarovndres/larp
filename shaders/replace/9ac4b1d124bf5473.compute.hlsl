@@ -47,8 +47,8 @@
 // - Floats. Nothing changed: the translation handles NaN and infinity around no min, max or conversion here. What
 //   stays, and why: the select before each min and max (`v_min_f32` at 0x34c, 0x1280, 0x1eac, 0x281c; `v_max_f32` at
 //   0x2ca8, 0x2d60, 0x2e1c, 0x2ebc) takes the console's sign of a zero where both operands are zero, not a NaN or an
-//   infinity; the conversions to integers are plain casts; the conversion of the stored t to a 16-bit float, float16_t()
-//   (`v_cvt_f16_f32` of v24 at 0x3550), rounds as the console does for every input but a NaN, and its input can be infinite (t max
+//   infinity; the conversions to integers are plain casts; the conversion of the stored t to a 16-bit float, f16_nearest()
+//   (`v_cvt_f16_f32` of v24 at 0x3550), rounds as the console does, and its input can be infinite (t max
 //   is made from the title's data, 1 / a count it loads); the tests of the origin and direction for NaN before
 //   each TraceRayInline are the query's guard, and the listing does not show every ray component ordered and t min
 //   <= t max; the legacy multiplies (89 `v_mul_legacy_f32` in the listing; here a select of 0 where an operand is 0)
@@ -203,6 +203,7 @@
 // - As f22a's: the resources' register numbers, the record bits' meaning, which scenes T5 +0x60 and +0xc0 are, and
 //   whether the order-dependent accumulator values (ties, v19's bit 31) differ visibly under a host traversal.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _583;
@@ -2784,7 +2785,7 @@ void comp_main()
         uint _3062 = (_173 << 1u) + _173;
         uint slot_T5_160 = table_lists.Load<uint>(((_78 + 352u) >> 5u) << 2u);
         uint view_T5_160 = min(slot_T5_160, NULL_SLOT);
-        heap_RWBuffer_float4(view_T5_160)[_3062] = asfloat((((_2927 << 27u) | ((0u != _2936) ? 32768u : 0u)) | (uint((_3001 == 0.0f) ? 0.0f : _3002) << 16u)) | (32767u & ((_2925 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_2935)))) & 65535u)))).xxxx;
+        heap_RWBuffer_float4(view_T5_160)[_3062] = asfloat((((_2927 << 27u) | ((0u != _2936) ? 32768u : 0u)) | (uint((_3001 == 0.0f) ? 0.0f : _3002) << 16u)) | (32767u & ((_2925 & 4294901760u) | (f16_nearest(_2935) & 65535u)))).xxxx;
         heap_RWBuffer_float4(view_T5_160)[1u + _3062] = asfloat(((130048u & (_2929 << 10u)) | (_2930 << 17u)) | (1023u & _2928)).xxxx;
         heap_RWBuffer_float4(view_T5_160)[2u + _3062] = asfloat((((((0u != _2938) ? 268435456u : 0u) | ((0u != _2933) ? 1073741824u : 0u)) | ((0u != _2939) ? 2147483648u : 0u)) | uint((_3006 == 0.0f) ? 0.0f : _3007)) | (268433408u & (_2932 << 11u))).xxxx;
         uint slot_T5_180 = table_lists.Load<uint>(((_78 + 384u) >> 5u) << 2u);

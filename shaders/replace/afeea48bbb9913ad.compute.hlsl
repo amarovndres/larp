@@ -30,6 +30,7 @@
 //   group-shared stack is gone.
 // The rest is the translation as it came: every name is a number of the decompile.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _15107;
@@ -737,7 +738,7 @@ void comp_main()
                                         uint _6876 = asuint(_6873.x);
                                         uint _6929 = asuint(_6873.y);
                                         uint _6982 = min(asuint(asfloat(_39.Load<uint>((_3924 >> 2u) * 4 + 0))), NULL_SLOT);
-                                        uint _6990 = ((uint(asuint16(float16_t(asfloat(_6876)))) | (uint(asuint16(float16_t(asfloat(_6929)))) << 16u)) >> 16u) & 65535u;
+                                        uint _6990 = ((f16_nearest(_6876) | (f16_nearest(_6929) << 16u)) >> 16u) & 65535u;
                                         _6998 = (_6524 && (_6525 && (_6527 && (spvUnpackHalf2x16(_6990).x >= asfloat(heap_srv_raw(_6982).Load<uint>(shifted(_6982, (min(((_6724 * 116u) + 84u), 2147483584u) >> 2u) * 4 + 0))))))) ? 4294967295u : 0u;
                                     }
                                     bool _7002 = _6524 && (_6525 && (_6527 && (4294967295u == _6998)));
@@ -954,7 +955,7 @@ void comp_main()
                                                 uint _10345 = asuint(_10342.x);
                                                 uint _10389 = asuint(_10342.y);
                                                 uint _10441 = min(asuint(asfloat(_39.Load<uint>((_3924 >> 2u) * 4 + 0))), NULL_SLOT);
-                                                uint _10449 = ((uint(asuint16(float16_t(asfloat(_10345)))) | (uint(asuint16(float16_t(asfloat(_10389)))) << 16u)) >> 16u) & 65535u;
+                                                uint _10449 = ((f16_nearest(_10345) | (f16_nearest(_10389) << 16u)) >> 16u) & 65535u;
                                                 _10457 = (_10000 && (_10001 && (_10003 && (spvUnpackHalf2x16(_10449).x >= asfloat(heap_srv_raw(_10441).Load<uint>(shifted(_10441, (min(((_10197 * 116u) + 84u), 2147483584u) >> 2u) * 4 + 0))))))) ? 4294967295u : 0u;
                                             }
                                             bool _10461 = _10000 && (_10001 && (_10003 && (4294967295u == _10457)));

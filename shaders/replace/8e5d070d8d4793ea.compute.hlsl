@@ -128,6 +128,7 @@
 //   the finite test before site 3 or 5, where the console's register holds what the walk left in it; that
 //   this changes nothing those lanes write is not read.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _593;
@@ -11523,7 +11524,7 @@ void comp_main()
                                 float _37035 = asfloat(_31175);
                                 precise float _37036 = 2047.0f * _37035;
                                 uint _37118 = 1023u & _31172;
-                                uint _37134 = (((uint((_37035 == 0.0f) ? 0.0f : _37036) << 16u) | (_31170 << 27u)) | ((0u != _36935) ? 32768u : 0u)) | (32767u & ((_36932 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_31792)))) & 65535u)));
+                                uint _37134 = (((uint((_37035 == 0.0f) ? 0.0f : _37036) << 16u) | (_31170 << 27u)) | ((0u != _36935) ? 32768u : 0u)) | (32767u & ((_36932 & 4294901760u) | (f16_nearest(_31792) & 65535u)));
                                 uint _37143 = min(asuint(asfloat(table_lists.Load<uint>((_37016 >> 2u) * 4 + 0))), NULL_SLOT);
                                 heap_RWBuffer_float4(_37143)[min(_37025, 134217727u)] = asfloat(_37134).xxxx;
                                 heap_RWBuffer_float4(_37143)[min((1u + _37025), 134217727u)] = asfloat(((130048u & (_31183 << 10u)) | (_31174 << 17u)) | _37118).xxxx;

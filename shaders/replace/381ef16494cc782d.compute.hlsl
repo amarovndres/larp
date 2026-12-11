@@ -122,6 +122,7 @@
 //   component of the normal on the paths where the position reads are not taken (with no copy); what the
 //   console leaves in it there is not read.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _768;
@@ -11583,7 +11584,7 @@ void comp_main()
                             float _37193 = asfloat(_31336);
                             precise float _37194 = 2047.0f * _37193;
                             uint _37275 = 1023u & _31333;
-                            uint _37291 = (((uint((_37193 == 0.0f) ? 0.0f : _37194) << 16u) | (_31331 << 27u)) | ((0u != _37091) ? 32768u : 0u)) | (32767u & ((_37088 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_31954)))) & 65535u)));
+                            uint _37291 = (((uint((_37193 == 0.0f) ? 0.0f : _37194) << 16u) | (_31331 << 27u)) | ((0u != _37091) ? 32768u : 0u)) | (32767u & ((_37088 & 4294901760u) | (f16_nearest(_31954) & 65535u)));
                             uint _37300 = min(asuint(asfloat(table_lists.Load<uint>((_37174 >> 2u) * 4 + 0))), NULL_SLOT);
                             heap_RWBuffer_float4(_37300)[min(_37183, 134217727u)] = asfloat(_37291).xxxx;
                             heap_RWBuffer_float4(_37300)[min((1u + _37183), 134217727u)] = asfloat(((130048u & (_31344 << 10u)) | (_31335 << 17u)) | _37275).xxxx;

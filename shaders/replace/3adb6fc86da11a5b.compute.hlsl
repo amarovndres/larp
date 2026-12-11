@@ -68,6 +68,7 @@
 // - What the table bin's bits (0x1000, 0x800, 0x3c000, 9) and the outputs mean to the code after X.
 // - Which scene the two views are: the views file places them; what the title builds there is not read here.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _592;
@@ -2748,7 +2749,7 @@ void comp_main()
         precise float _11962 = 2047.0f * _11961;
         uint _11981 = min(asuint(asfloat(table_lists.Load<uint>((min((((_81 + 352u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT);
         uint _12017 = (_182 << 1u) + _182;
-        heap_RWBuffer_float4(_11981)[min(_12017, 134217727u)] = asfloat((((_11884 << 27u) | ((0u != _11893) ? 32768u : 0u)) | (uint((_11956 == 0.0f) ? 0.0f : _11957) << 16u)) | (32767u & ((_11882 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_11892)))) & 65535u)))).xxxx;
+        heap_RWBuffer_float4(_11981)[min(_12017, 134217727u)] = asfloat((((_11884 << 27u) | ((0u != _11893) ? 32768u : 0u)) | (uint((_11956 == 0.0f) ? 0.0f : _11957) << 16u)) | (32767u & ((_11882 & 4294901760u) | (f16_nearest(_11892) & 65535u)))).xxxx;
         heap_RWBuffer_float4(_11981)[min((1u + _12017), 134217727u)] = asfloat(((130048u & (_11886 << 10u)) | (_11887 << 17u)) | (1023u & _11885)).xxxx;
         heap_RWBuffer_float4(_11981)[min((2u + _12017), 134217727u)] = asfloat((((((0u != _11895) ? 268435456u : 0u) | ((0u != _11890) ? 1073741824u : 0u)) | ((0u != _11896) ? 2147483648u : 0u)) | uint((_11961 == 0.0f) ? 0.0f : _11962)) | (268433408u & (_11889 << 11u))).xxxx;
         heap_RWBuffer_float4(min(asuint(asfloat(table_lists.Load<uint>((min((((_81 + 384u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT))[_183] = asfloat(_11883).xxxx;

@@ -118,6 +118,7 @@
 //   dword at +12 of the buffer that descriptor names (0x1794, no per-lane address; 0x17A0-0x17B4), are
 //   the same in every lane once that descriptor is.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _31330;
@@ -11730,7 +11731,7 @@ void comp_main()
                                 float _29058 = asfloat(_24476);
                                 precise float _29059 = 2047.0f * _29058;
                                 uint _29143 = 1023u & _24473;
-                                uint _29158 = (((uint((_29058 == 0.0f) ? 0.0f : _29059) << 16u) | (_24471 << 27u)) | ((0u != _28981) ? 32768u : 0u)) | (32767u & ((_28978 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_24994)))) & 65535u)));
+                                uint _29158 = (((uint((_29058 == 0.0f) ? 0.0f : _29059) << 16u) | (_24471 << 27u)) | ((0u != _28981) ? 32768u : 0u)) | (32767u & ((_28978 & 4294901760u) | (f16_nearest(_24994) & 65535u)));
                                 h_rwbuf_171_512[min(_29048, 134217727u)] = asfloat(_29158).xxxx;
                                 h_rwbuf_171_512[min((1u + _29048), 134217727u)] = asfloat(((130048u & (_24483 << 10u)) | (_24475 << 17u)) | _29143).xxxx;
                                 h_rwbuf_171_512[min((2u + _29048), 134217727u)] = asfloat(((((((0u != _24481) ? 2147483648u : 0u) | ((0u != _24478) ? 1073741824u : 0u)) | uint((_29052 == 0.0f) ? 0.0f : _29053)) | (268433408u & (_24479 << 11u))) | ((0u != _24477) ? 536870912u : 0u)) | ((0u != _28977) ? 268435456u : 0u)).xxxx;

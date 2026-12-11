@@ -58,6 +58,7 @@
 // candidate's own conditions were not followed through to rule out. The walk's other registers reach the bodies
 // only in arms the candidate does not take (the compiled body does not depend on them).
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _737;
@@ -3234,7 +3235,7 @@ void comp_main()
                             precise float _11186 = 2047.0f * _11185;
                             uint _11210 = (_134 << 1u) + _134;
                             uint _11222 = min(asuint(asfloat(table_lists.Load<uint>((min((((_87 + 288u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT);
-                            heap_RWBuffer_float4(_11222)[min(_11210, 134217727u)] = asfloat((((_4825 << 27u) | ((0u != _7312) ? 32768u : 0u)) | (uint((_11119 == 0.0f) ? 0.0f : _11120) << 16u)) | (32767u & ((_11111 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_11112)))) & 65535u)))).xxxx;
+                            heap_RWBuffer_float4(_11222)[min(_11210, 134217727u)] = asfloat((((_4825 << 27u) | ((0u != _7312) ? 32768u : 0u)) | (uint((_11119 == 0.0f) ? 0.0f : _11120) << 16u)) | (32767u & ((_11111 & 4294901760u) | (f16_nearest(_11112) & 65535u)))).xxxx;
                             heap_RWBuffer_float4(_11222)[min((1u + _11210), 134217727u)] = asfloat(((130048u & (_4828 << 10u)) | (_4827 << 17u)) | (1023u & _4826)).xxxx;
                             heap_RWBuffer_float4(_11222)[min((2u + _11210), 134217727u)] = asfloat((((((0u != _9795) ? 268435456u : 0u) | ((0u != _4833) ? 1073741824u : 0u)) | ((0u != _11113) ? 2147483648u : 0u)) | uint((_11185 == 0.0f) ? 0.0f : _11186)) | (268433408u & (_4830 << 11u))).xxxx;
                             heap_RWBuffer_float4(min(asuint(asfloat(table_lists.Load<uint>((min((((_87 + 320u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT))[_137] = asfloat(_4824).xxxx;

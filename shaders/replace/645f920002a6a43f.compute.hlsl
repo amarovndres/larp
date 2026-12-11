@@ -56,6 +56,7 @@
 // Not established: the value of the title's cap (a run-time constant) and so how many rays the console writes as
 // capped; what the deferred gather does with a sentinel record.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _192;
@@ -1915,7 +1916,7 @@ void comp_main()
         precise float _4504 = 3.0f * _4496;
         uint _4515 = uint((_4496 == 0.0f) ? 0.0f : _4504);
         uint _4530 = min(asuint(asfloat(table_lists.Load<uint>((min((((_79 + 192u) >> 5u) << 2u), 2147483584u) >> 2u) * 4 + 0))), NULL_SLOT);
-        heap_RWBuffer_float4(_4530)[min(_4515, 134217727u)] = asfloat(((uint((_4497 == 0.0f) ? 0.0f : _4498) << 16u) | (32767u & ((_4423 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_4431)))) & 65535u)))) | 4160749568u).xxxx;
+        heap_RWBuffer_float4(_4530)[min(_4515, 134217727u)] = asfloat(((uint((_4497 == 0.0f) ? 0.0f : _4498) << 16u) | (32767u & ((_4423 & 4294901760u) | (f16_nearest(_4431) & 65535u)))) | 4160749568u).xxxx;
         heap_RWBuffer_float4(_4530)[min((1u + _4515), 134217727u)] = asfloat((_4424 & 1023u) | (_4425 << 17u)).xxxx;
         heap_RWBuffer_float4(_4530)[min((2u + _4515), 134217727u)] = asfloat(((((0u != _4430) ? 2147483648u : 0u) | ((0u != _4428) ? 1073741824u : 0u)) | uint((_4487 == 0.0f) ? 0.0f : _4488)) | (268433408u & (_4427 << 11u))).xxxx;
     }

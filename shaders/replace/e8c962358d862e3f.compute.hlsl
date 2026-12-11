@@ -46,6 +46,7 @@
 // their sites only where another term decides the result (0x35B4-0x35DC, 0x598C-0x59B8) or after
 // they are rewritten (v24 = 0 at 0x48D8).
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static bool _19651;
@@ -180,7 +181,7 @@ uint candidate_decision(uint _6495, uint _6598, uint _6677, float _6434, float _
         float4 _6801 = heap_tex2d_nu(min(min(((asuint(asfloat(heap_srv_raw(_6709).Load<uint>(shifted(_6709, (min((_6701 + 48u), 2147483584u) >> 2u) * 4 + 0)))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT)).SampleLevel(_55, float2(_6796, _6797), 0.0f);
         uint _6804 = asuint(_6801.x);
         uint _6857 = asuint(_6801.y);
-        uint _6903 = ((uint(asuint16(float16_t(asfloat(_6804)))) | (uint(asuint16(float16_t(asfloat(_6857)))) << 16u)) >> 16u) & 65535u;
+        uint _6903 = ((f16_nearest(_6804) | (f16_nearest(_6857) << 16u)) >> 16u) & 65535u;
         _6911 = (_6437 && (_6438 && (_6440 && (spvUnpackHalf2x16(_6903).x >= asfloat(heap_srv_raw(_6686).Load<uint>(shifted(_6686, (min(((_6637 * 116u) + 84u), 2147483584u) >> 2u) * 4 + 0))))))) ? 4294967295u : 0u;
     }
     return _6911;

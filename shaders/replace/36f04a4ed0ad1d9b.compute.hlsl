@@ -38,8 +38,8 @@
 // out); 7 min/max selects whose operands can be zeros of opposite sign, the result carried on. Stays: the forms of
 // v_sin and v_cos (the reduction to a turn, the exact zeros at a quarter and a half turn), where the host's sin and
 // cos give other values; the NaN tests before each trace, the trace's guard (the ray's components come from title
-// memory and are not shown ordered); the conversion to half before a store, float16_t(), which rounds as the console's
-// v_cvt_f16_f32 at 0x43dc does (round to nearest even, set at 0x43d4) for every input but a NaN (the host gives one NaN for all).
+// memory and are not shown ordered); the conversion to half before a store, f16_nearest(), which rounds as the console's
+// v_cvt_f16_f32 at 0x43dc does (round to nearest even, set at 0x43d4).
 // Bounds, by kind of access (the translation's, larp-shader emit/shader.rs heap_handle, op; emit/lower.rs heap_slot):
 // - the reads of the table lists (t252) at ((ud + K) >> 5) << 2: no bound, below 2^29 by their arithmetic (15);
 // - buffer offsets the listing bounds: their clamp (2^31 - 64) gone, and the translation's test that the offset
@@ -149,6 +149,7 @@
 //   instance's +52, +60 and +48 and its triangle's +48; nothing after X reads
 //   structure memory.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _291;
@@ -3105,7 +3106,7 @@ void comp_main()
                         uint slot_5_192 = asuint(asfloat(table_lists.Load<uint>(((_96 + 192u) >> 5u) << 2u)));
                         uint hslot_5_192 = min(slot_5_192, NULL_SLOT);
                         RWBuffer<float4> rwbuf_5_192 = heap_RWBuffer_float4(hslot_5_192);
-                        rwbuf_5_192[min(_3283, 134217727u)] = asfloat((((uint(_3196) << 16u) | ((0u != _1868) ? 32768u : 0u)) | (_1863 << 27u)) | (32767u & ((_1862 & 4294901760u) | (uint(asuint16(float16_t(asfloat(_1864)))) & 65535u)))).xxxx;
+                        rwbuf_5_192[min(_3283, 134217727u)] = asfloat((((uint(_3196) << 16u) | ((0u != _1868) ? 32768u : 0u)) | (_1863 << 27u)) | (32767u & ((_1862 & 4294901760u) | (f16_nearest(_1864) & 65535u)))).xxxx;
                         rwbuf_5_192[min((1u + _3283), 134217727u)] = asfloat((_1872 | (1023u & _1865)) | (_1867 << 17u)).xxxx;
                         rwbuf_5_192[min((2u + _3283), 134217727u)] = asfloat(((((268433408u & (_1869 << 11u)) | ((0u != _1866) ? 536870912u : 0u)) | uint(_3190)) | ((0u != _1871) ? 2147483648u : 0u)) | ((0u != _2933) ? 1073741824u : 0u)).xxxx;
                     }

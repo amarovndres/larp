@@ -26,6 +26,7 @@
 //   stack are not declared.
 // The rest is the translation as it came: every name is a number of the decompile.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static bool _16615;
@@ -177,7 +178,7 @@ bool candidate_commits(float _3595, uint _3656, uint _3759, uint _3838, float3 r
         float4 _3962 = heap_tex2d_nu(min(min(((asuint(asfloat(heap_srv_raw(_3870).Load<uint>(shifted(_3870, (min((_3862 + 48u), 2147483584u) >> 2u) * 4 + 0)))) << 5u) >> 5u), TITLE_LIMIT), NULL_SLOT)).SampleLevel(_55, float2(_3957, _3958), 0.0f);
         uint _3965 = asuint(_3962.x);
         uint _4018 = asuint(_3962.y);
-        uint _4064 = ((uint(asuint16(float16_t(asfloat(_3965)))) | (uint(asuint16(float16_t(asfloat(_4018)))) << 16u)) >> 16u) & 65535u;
+        uint _4064 = ((f16_nearest(_3965) | (f16_nearest(_4018) << 16u)) >> 16u) & 65535u;
         // Commit where the sample's channel 1 (as f16) reaches the record's threshold (R +84).
         _4072 = (spvUnpackHalf2x16(_4064).x >= asfloat(heap_srv_raw(_3847).Load<uint>(shifted(_3847, (min(((_3798 * 116u) + 84u), 2147483584u) >> 2u) * 4 + 0)))) ? 4294967295u : 0u;
     }

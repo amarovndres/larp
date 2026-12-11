@@ -75,3 +75,30 @@ fn a_define_is_found_through_quoted_includes_and_nowhere_else() {
     // A system include (<...>) is not one of ours.
     assert!(!shader_sources::mentions("#include <counts.hlsli>\n", dir, needle, &mut read));
 }
+
+/// The rounding of HLSL's `float16_t()` is the driver's: toward zero on AMD,
+/// where the console rounds to nearest even. `f16_nearest.hlsli` has the
+/// console's.
+#[test]
+fn no_replacement_leaves_the_rounding_of_a_half_to_the_driver() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shaders/replace");
+    let mut sources = 0;
+    for entry in std::fs::read_dir(&dir).expect("the replacement shaders' folder") {
+        let path = entry.expect("a folder entry").path();
+        if !path.extension().is_some_and(|e| e == "hlsl" || e == "hlsli") {
+            continue;
+        }
+        sources += 1;
+        let text = std::fs::read_to_string(&path).expect("a shader source");
+        for (i, line) in text.lines().enumerate() {
+            let code = line.split("//").next().unwrap_or_default();
+            assert!(
+                !code.contains("float16_t("),
+                "{}:{}: float16_t() rounds as the driver likes; use f16_nearest()",
+                path.display(),
+                i + 1
+            );
+        }
+    }
+    assert!(sources > 0, "no shader sources in {}", dir.display());
+}

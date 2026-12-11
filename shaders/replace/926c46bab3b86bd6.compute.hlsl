@@ -100,6 +100,7 @@
 // - The order of the wave sums: the console adds by DPP rows, here each host wave adds its 32 lanes and
 //   then the two are added (the translation's order).
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 #define P precise
@@ -183,12 +184,10 @@ uint mad_u24(uint a, uint b, uint c) { return (a & 0xffffffu) * (b & 0xffffffu) 
 uint mulhi_u32(uint a, uint b) { return uint((uint64_t(a) * uint64_t(b)) >> 32u); }
 
 // v_cvt_f16_f32 (round to nearest even), the bits. The bits are a min/max key below, so a NaN keeps its sign and
-// the top of its payload as the console's does: float16_t() alone gives one NaN, 0x7fff, for every NaN.
+// the top of its payload as the console's does.
 uint f16_bits(float f)
 {
-    uint x = asuint(f);
-    if ((x & 0x7fffffffu) > 0x7f800000u) return ((x >> 16u) & 0x8000u) | 0x7e00u | ((x >> 13u) & 0x3ffu);
-    return uint(asuint16(float16_t(f)));
+    return f16_nearest(asuint(f));
 }
 
 // The console's unsigned division sequence (0x20c0-0x218c: v_rcp_iflag_f32 of the divisor, two corrections).

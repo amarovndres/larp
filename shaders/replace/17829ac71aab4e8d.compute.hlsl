@@ -29,6 +29,7 @@
 //   read and wrote, are not bound or declared.
 // The rest is the translation as it came: every name is a number of the decompile.
 
+#include "f16_nearest.hlsli"
 #include "view_heap_layout.hlsli"
 
 static uint _11989;
@@ -537,7 +538,7 @@ void comp_main()
                                     uint _4021 = asuint(_4018.x);
                                     uint _4074 = asuint(_4018.y);
                                     uint _4127 = min(asuint(asfloat(_39.Load<uint>((_1022 >> 2u) * 4 + 0))), NULL_SLOT);
-                                    uint _4135 = ((uint(asuint16(float16_t(asfloat(_4021)))) | (uint(asuint16(float16_t(asfloat(_4074)))) << 16u)) >> 16u) & 65535u;
+                                    uint _4135 = ((f16_nearest(_4021) | (f16_nearest(_4074) << 16u)) >> 16u) & 65535u;
                                     _4143 = (_3669 && (_3670 && (_3672 && (spvUnpackHalf2x16(_4135).x >= asfloat(heap_srv_raw(_4127).Load<uint>(shifted(_4127, (min(((_3869 * 116u) + 84u), 2147483584u) >> 2u) * 4 + 0))))))) ? 4294967295u : 0u;
                                 }
                                 // J (0x15DC): v46 == -1 commits; the commit ends the lane's search.
@@ -724,7 +725,7 @@ void comp_main()
                                             uint _7495 = asuint(_7492.x);
                                             uint _7539 = asuint(_7492.y);
                                             uint _7591 = min(asuint(asfloat(_39.Load<uint>((_1022 >> 2u) * 4 + 0))), NULL_SLOT);
-                                            uint _7599 = ((uint(asuint16(float16_t(asfloat(_7495)))) | (uint(asuint16(float16_t(asfloat(_7539)))) << 16u)) >> 16u) & 65535u;
+                                            uint _7599 = ((f16_nearest(_7495) | (f16_nearest(_7539) << 16u)) >> 16u) & 65535u;
                                             _7607 = (_7150 && (_7151 && (_7153 && (spvUnpackHalf2x16(_7599).x >= asfloat(heap_srv_raw(_7591).Load<uint>(shifted(_7591, (min(((_7347 * 116u) + 84u), 2147483584u) >> 2u) * 4 + 0))))))) ? 4294967295u : 0u;
                                         }
                                         // J (0x2704): v45 == -1 commits; the commit ends the lane's search.
